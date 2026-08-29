@@ -1,0 +1,20 @@
+[
+  {
+    "name": "create_with_valid_text",
+    "goal": "Fill in the component's heading field with 'Welcome Banner' and the body text field with 'This is a test of the configurable text component.', then save/submit the form, and verify a success message appears confirming it was created."
+  },
+  {
+    "name": "empty_required_field_validation",
+    "goal": "Attempt to save/submit the form with the required text field left completely empty. Verify a validation error message appears and the form is NOT submitted successfully."
+  },
+  {
+    "name": "edit_existing_and_verify_update",
+    "goal": "Open the existing 'Welcome Banner' component for editing, change its body text to 'Updated component text.', save it, and verify the success message confirms the update.",
+    "path": "/admin/content/block"
+  },
+  {
+    "name": "verify_frontend_render",
+    "goal": "Navigate to the page/block layout where this component is placed on the live site and verify the text 'Updated component text.' is visibly rendered on the front end.",
+    "path": "/"
+  }
+]

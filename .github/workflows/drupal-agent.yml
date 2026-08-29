@@ -1,0 +1,57 @@
+name: Drupal AI Playwright Tests
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  drupal-ai-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Install Playwright Chromium
+        run: |
+          python -m playwright install --with-deps chromium
+
+      - name: Run Drupal AI Agent
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          DRUPAL_BASE_URL: ${{ secrets.DRUPAL_BASE_URL }}
+          DRUPAL_ADMIN_USER: ${{ secrets.DRUPAL_ADMIN_USER }}
+          DRUPAL_ADMIN_PASS: ${{ secrets.DRUPAL_ADMIN_PASS }}
+        run: |
+          python drupal_agent.py
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-screenshots
+          path: screenshots/
+
+      - name: Upload test log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: drupal-agent-log
+          path: run_log.json
